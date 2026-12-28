@@ -1,0 +1,25 @@
+{
+  "name": "ortho-consult-linebot",
+  "version": "1.0.0",
+  "description": "骨科急診會診 LINE Bot（結合 OrthoNote、AO 決策流程圖、PE YouTube、心超篩檢與主治醫師回報文字生成）",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node dist/server.js",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test dist/tests/consult.test.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

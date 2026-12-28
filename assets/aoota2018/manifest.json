@@ -1,0 +1,387 @@
+{
+  "playbooks": {
+    "femoral-neck": [
+      {
+        "file": "31b_neck.webp",
+        "label": "AO/OTA 31B Femoral Neck (31B1–31B3)",
+        "page": 38
+      }
+    ],
+    "intertrochanteric": [
+      {
+        "file": "31a_it.webp",
+        "label": "AO/OTA 31A Trochanteric (31A1–31A3)",
+        "page": 37
+      }
+    ],
+    "subtrochanteric-femur": [
+      {
+        "file": "32_femur_shaft.webp",
+        "label": "AO/OTA 32 Femur Diaphysis (A/B/C)",
+        "page": 40
+      }
+    ],
+    "femoral-shaft": [
+      {
+        "file": "32_femur_shaft.webp",
+        "label": "AO/OTA 32 Femur Diaphysis (32A/B/C)",
+        "page": 40
+      },
+      {
+        "file": "32_femur_sub.webp",
+        "label": "AO/OTA 32A/32B Subgroups",
+        "page": 41
+      }
+    ],
+    "periprosthetic-fracture": [
+      {
+        "file": "ucpf_periprosthetic.webp",
+        "label": "AO/OTA UCPF Periprosthetic Classification",
+        "page": 145
+      }
+    ],
+    "acetabulum-fracture": [
+      {
+        "file": "algo_acetabulum_letournel.webp",
+        "label": "Acetabulum 判讀 Algorithm (Ly/Stover + 6條線 + OO)",
+        "page": 0
+      },
+      {
+        "file": "62_ace_types.webp",
+        "label": "AO/OTA 62 Acetabulum Types (62A/B/C)",
+        "page": 80
+      },
+      {
+        "file": "62a_ace.webp",
+        "label": "AO/OTA 62A Wall / Column Subgroups",
+        "page": 81
+      },
+      {
+        "file": "62b_ace.webp",
+        "label": "AO/OTA 62B Transverse / T-Type / AC-PHT",
+        "page": 82
+      }
+    ],
+    "pelvic-ring": [
+      {
+        "file": "algo_pelvic_wses.webp",
+        "label": "Pelvic Trauma WSES 處置 Algorithm (血流動力學分流)",
+        "page": 0
+      },
+      {
+        "file": "61_pelvis_types.webp",
+        "label": "AO/OTA 61 Pelvic Ring Types (61A/B/C)",
+        "page": 74
+      },
+      {
+        "file": "61b_pelvis.webp",
+        "label": "AO/OTA 61B Partially Unstable (APC/LC)",
+        "page": 76
+      },
+      {
+        "file": "61c_pelvis.webp",
+        "label": "AO/OTA 61C Vertically Unstable",
+        "page": 78
+      }
+    ],
+    "distal-femur": [
+      {
+        "file": "33_df_types.webp",
+        "label": "AO/OTA 33 Distal Femur (33A/B/C)",
+        "page": 43
+      },
+      {
+        "file": "33b_df_hoffa.webp",
+        "label": "AO/OTA 33B Partial Articular & Hoffa (33B3)",
+        "page": 45
+      },
+      {
+        "file": "33c_df.webp",
+        "label": "AO/OTA 33C Complete Articular",
+        "page": 46
+      }
+    ],
+    "patella-extensor": [
+      {
+        "file": "34_patella.webp",
+        "label": "AO/OTA 34 Patella (34A/B/C)",
+        "page": 48
+      }
+    ],
+    "tibial-plateau": [
+      {
+        "file": "41_pt_types.webp",
+        "label": "AO/OTA 41 Proximal Tibia (41A/B/C)",
+        "page": 52
+      },
+      {
+        "file": "41b_pt.webp",
+        "label": "AO/OTA 41B Split / Depression / Split-Depression",
+        "page": 54
+      },
+      {
+        "file": "41c_pt.webp",
+        "label": "AO/OTA 41C Complete Articular (Bicondylar)",
+        "page": 55
+      }
+    ],
+    "tibia-fibula-shaft": [
+      {
+        "file": "42_tibia_shaft.webp",
+        "label": "AO/OTA 42 Tibia Diaphysis (42A/B/C)",
+        "page": 56
+      }
+    ],
+    "ankle-fracture": [
+      {
+        "file": "44_ankle_types.webp",
+        "label": "AO/OTA 44 Malleolar (44A/B/C)",
+        "page": 68
+      },
+      {
+        "file": "44b_ankle.webp",
+        "label": "AO/OTA 44B Transsyndesmotic (Weber B)",
+        "page": 70
+      },
+      {
+        "file": "44c_ankle.webp",
+        "label": "AO/OTA 44C Suprasyndesmotic (Weber C)",
+        "page": 71
+      }
+    ],
+    "pilon-calcaneus": [
+      {
+        "file": "43_pilon.webp",
+        "label": "AO/OTA 43 Distal Tibia Pilon (43A/B/C)",
+        "page": 59
+      },
+      {
+        "file": "82_calcaneus.webp",
+        "label": "AO/OTA 82 Calcaneus (82A/B/C)",
+        "page": 96
+      },
+      {
+        "file": "82c_calcaneus.webp",
+        "label": "AO/OTA 82C Joint Depression / Tongue-type",
+        "page": 97
+      }
+    ],
+    "talus-fracture": [
+      {
+        "file": "81_talus.webp",
+        "label": "AO/OTA 81 Talus (Body / Neck / Head)",
+        "page": 93
+      },
+      {
+        "file": "81_talus_sub.webp",
+        "label": "AO/OTA 81.2 Talus Neck & 81.3 Head",
+        "page": 95
+      }
+    ],
+    "midfoot-forefoot": [
+      {
+        "file": "87_metatarsal.webp",
+        "label": "AO/OTA 87 Metatarsals & Lisfranc",
+        "page": 100
+      },
+      {
+        "file": "80d_lisfranc.webp",
+        "label": "AO/OTA 80D Midfoot / Lisfranc Dislocation",
+        "page": 118
+      }
+    ],
+    "clavicle-ac-joint": [
+      {
+        "file": "15_clavicle.webp",
+        "label": "AO/OTA 15 Clavicle (15.1 / 15.2 / 15.3)",
+        "page": 108
+      }
+    ],
+    "scapula-fracture": [
+      {
+        "file": "14_scapula.webp",
+        "label": "AO/OTA 14 Scapula (Process / Body / Glenoid)",
+        "page": 104
+      }
+    ],
+    "proximal-humerus": [
+      {
+        "file": "11_prox_hum.webp",
+        "label": "AO/OTA 11 Proximal Humerus (11A/B/C)",
+        "page": 14
+      },
+      {
+        "file": "11b_prox_hum.webp",
+        "label": "AO/OTA 11B / 11C Subgroups",
+        "page": 16
+      }
+    ],
+    "humeral-shaft": [
+      {
+        "file": "12_hum_shaft.webp",
+        "label": "AO/OTA 12 Humeral Shaft (12A/B/C)",
+        "page": 18
+      }
+    ],
+    "distal-humerus": [
+      {
+        "file": "13_dist_hum.webp",
+        "label": "AO/OTA 13 Distal Humerus (13A/B/C)",
+        "page": 20
+      },
+      {
+        "file": "13c_dist_hum.webp",
+        "label": "AO/OTA 13B / 13C Articular Subgroups",
+        "page": 22
+      }
+    ],
+    "pediatric-supracondylar": [
+      {
+        "file": "pccf_13_elbow.webp",
+        "label": "AO PCCF 13 Pediatric Distal Humerus (Supracondylar I–IV)",
+        "page": 126
+      },
+      {
+        "file": "pccf_patterns.webp",
+        "label": "AO PCCF Salter-Harris I–IV / Torus / Complete",
+        "page": 122
+      }
+    ],
+    "radial-head-olecranon": [
+      {
+        "file": "2r1_2u1_prox_fa.webp",
+        "label": "AO/OTA 2R1 Radial Head & 2U1 Olecranon",
+        "page": 24
+      }
+    ],
+    "forearm-shaft": [
+      {
+        "file": "2r2_2u2_fa_shaft.webp",
+        "label": "AO/OTA 2R2/2U2 Forearm Shaft (A/B/C)",
+        "page": 27
+      }
+    ],
+    "distal-radius": [
+      {
+        "file": "2r3_dr_types.webp",
+        "label": "AO/OTA 2R3 Distal Radius (2R3A/B/C)",
+        "page": 31
+      },
+      {
+        "file": "2r3b_dr.webp",
+        "label": "AO/OTA 2R3B Partial Articular (Barton / Chauffeur)",
+        "page": 34
+      },
+      {
+        "file": "2r3c_dr.webp",
+        "label": "AO/OTA 2R3C Complete Articular",
+        "page": 35
+      }
+    ],
+    "carpal-perilunate": [
+      {
+        "file": "72_scaphoid.webp",
+        "label": "AO/OTA 71 Lunate & 72 Scaphoid",
+        "page": 87
+      }
+    ],
+    "hand-metacarpal-phalanx": [
+      {
+        "file": "77_metacarpal.webp",
+        "label": "AO/OTA 77 Metacarpal",
+        "page": 89
+      },
+      {
+        "file": "78_phalanx.webp",
+        "label": "AO/OTA 78 Phalanx",
+        "page": 90
+      }
+    ],
+    "cervical-spine-fx": [
+      {
+        "file": "51_cspine_a.webp",
+        "label": "AO Spine 51 Cervical A0–A4",
+        "page": 149
+      },
+      {
+        "file": "51_cspine_bc.webp",
+        "label": "AO Spine 51 Cervical B/C Tension Band & Translation",
+        "page": 151
+      }
+    ],
+    "thoracolumbar-fx": [
+      {
+        "file": "52_tlspine_a.webp",
+        "label": "AO Spine 52/53 Thoracolumbar A0–A4",
+        "page": 154
+      },
+      {
+        "file": "52_tlspine_bc.webp",
+        "label": "AO Spine 52/53 Thoracolumbar B1–B3 & C",
+        "page": 156
+      }
+    ],
+    "shoulder-dislocation": [
+      {
+        "file": "10_shoulder_disl.webp",
+        "label": "AO/OTA 10 Shoulder Girdle Dislocation",
+        "page": 110
+      }
+    ],
+    "elbow-dislocation": [
+      {
+        "file": "20_elbow_disl.webp",
+        "label": "AO/OTA 20 Elbow Dislocation",
+        "page": 111
+      }
+    ],
+    "hip-dislocation": [
+      {
+        "file": "30_hip_disl.webp",
+        "label": "AO/OTA 30 Hip Dislocation",
+        "page": 112
+      }
+    ],
+    "knee-dislocation": [
+      {
+        "file": "40_knee_disl.webp",
+        "label": "AO/OTA 40 Knee Dislocation",
+        "page": 113
+      }
+    ]
+  },
+  "pccfIcons": {
+    "sh1": {
+      "file": "pccf_icon_sh1.webp",
+      "label": "SH I (E/1)"
+    },
+    "sh2": {
+      "file": "pccf_icon_sh2.webp",
+      "label": "SH II (E/2)"
+    },
+    "sh3": {
+      "file": "pccf_icon_sh3.webp",
+      "label": "SH III (E/3)"
+    },
+    "sh4": {
+      "file": "pccf_icon_sh4.webp",
+      "label": "SH IV (E/4)"
+    },
+    "tillaux": {
+      "file": "pccf_icon_tillaux.webp",
+      "label": "Tillaux (E/5)"
+    },
+    "triplane": {
+      "file": "pccf_icon_triplane.webp",
+      "label": "Triplane (E/6)"
+    },
+    "torus": {
+      "file": "pccf_icon_torus.webp",
+      "label": "Torus/Greenstick (M/2)"
+    },
+    "complete": {
+      "file": "pccf_icon_complete.webp",
+      "label": "Complete (M/3)"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ortho ER Consult LINE Bot｜實戰模擬器與回報生成器</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>🦴 Ortho ER Consult LINE Bot</h1>
+      <span>骨科急診會診引導（AO 決策圖・鄰近關節／Limited ROM・PE YouTube・心超篩檢・VS 回報文字）</span>
+    </div>
+    <div class="topbar-badges">
+      <span class="pill-badge">18 套急診核心 Playbook</span>
+      <span class="pill-badge">含 Spine / Infection / Hip PJI / Dislocation</span>
+      <span class="pill-badge">中文為主＋英文醫學名詞</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Scenarios + 18 Playbooks -->
+    <aside class="sidebar">
+      <div>
+        <div class="section-title">⚡ 一鍵測試真實急診情境</div>
+        <button class="scenario-btn" data-sim="79y F 跌倒 left femur neck fx，右肩撞到 limited ROM，有高血壓和 AS 心雜音">
+          <strong>1. 79y L Femoral Neck Fx + 右肩 Limited ROM</strong>
+          觸發 Shenton/Basal neck/後倒 CT + 右肩補檢 + 心超警示
+        </button>
+        <button class="scenario-btn" data-sim="在家浴室滑倒，Garden II 但 CT 看 posterior tilt 25 度，非 basal neck，NV intact，右肩 X-ray 沒斷只是挫傷，平常自己走不用拐杖，沒吃抗凝血，NPO 從早上 8 點">
+          <strong>↳ 1B. 接著輸入看完病人補充（產出 VS 回報）</strong>
+          自動組出中文為主＋英文專有名詞之 VS 純文字回報
+        </button>
+        <button class="scenario-btn" data-sim="72y M THA hip infection 發燒右髖劇痛，DM 洗腎">
+          <strong>2. 72y M Hip Infection (THA PJI vs Native)</strong>
+          觸發 US-guided aspiration + Hold Abx + DAIR vs 2-stage
+        </button>
+        <button class="scenario-btn" data-sim="65y M 高處墜落 L1 burst fracture 胸腰椎痛，右腳跟也痛">
+          <strong>3. 65y M Thoracolumbar Burst Fx + 腳跟痛</strong>
+          觸發 TLICS / PLC MRI + 馬尾 PVR/Rectal + 跟骨合併傷
+        </button>
+        <button class="scenario-btn" data-sim="38y M 機車車禍 right knee dislocation 疑似自行復位">
+          <strong>4. 38y M Knee Dislocation（血管急症）</strong>
+          觸發 ABI &lt; 0.9 立即 CTA + Common peroneal nerve
+        </button>
+      </div>
+
+      <div>
+        <div class="section-title">🔍 檢索 18 套會診 Playbook</div>
+        <input id="pbSearch" class="search-box" type="search" placeholder="搜 FNF、TLICS、PJI、脫位、ankle…" />
+      </div>
+
+      <div id="playbookList"></div>
+    </aside>
+
+    <!-- Center: LINE Chat Simulator -->
+    <section class="chat-pane">
+      <div class="chat-header">
+        <div><strong>LINE 聊天室實戰模擬</strong>（與正式 Webhook 共用同一套引擎）</div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnHomeMenu" type="button">主選單</button>
+          <button id="btnReset" type="button">清除新會診</button>
+        </div>
+      </div>
+
+      <div id="chatStream" class="chat-stream"></div>
+
+      <form id="chatForm" class="chat-input-bar">
+        <input id="chatInput" type="text" placeholder="輸入急診會診（例：79y left femur neck fx，右肩 limited ROM）..." autocomplete="off" />
+        <button type="submit">送出</button>
+      </form>
+    </section>
+
+    <!-- Right: LIFF-Style VS Report Builder -->
+    <aside class="report-pane">
+      <div>
+        <div class="section-title">📝 回報主治醫師文字生成器（LIFF 表單版）</div>
+        <div style="font-size:0.76rem;color:#64748b;">
+          自動帶入聊天室解析結果；半夜值班可直接點選補齊，一鍵複製傳給 VS。（請勿填病患姓名／病歷號）
+        </div>
+      </div>
+
+      <div class="field">
+        <label>會診主題（診斷）</label>
+        <select id="fPlaybook"></select>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label>年紀（歲）</label>
+          <input id="fAge" type="number" min="0" max="115" placeholder="例：79" />
+        </div>
+        <div class="field">
+          <label>性別</label>
+          <select id="fSex">
+            <option value="">未填</option>
+            <option value="F">女 (F)</option>
+            <option value="M">男 (M)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label>側別</label>
+          <select id="fSide">
+            <option value="">不適用 / 未填</option>
+            <option value="Left">Left（左側）</option>
+            <option value="Right">Right（右側）</option>
+            <option value="Bilateral">Bilateral（雙側）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>開放 / 閉鎖</label>
+          <select id="fOpen">
+            <option value="closed">Closed（閉鎖性）</option>
+            <option value="open">Open（開放性）</option>
+            <option value="">不適用（感染/脊椎）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>分級／亞型（依該疾病自動切換選項）</label>
+        <select id="fClassSelect"></select>
+        <input id="fClassCustom" type="text" placeholder="或手動補充（例：Garden II, CT 見 posterior tilt 25°, 非 basal neck）" style="margin-top:5px;" />
+      </div>
+
+      <div class="field">
+        <label>受傷機轉／病程</label>
+        <input id="fMechanism" type="text" placeholder="例：在家浴室滑倒（today 09:00）" />
+      </div>
+
+      <div class="field">
+        <label>重要 PE Findings（每行一點）</label>
+        <textarea id="fPe" rows="3" placeholder="NV intact, compartment soft, 鄰近關節無壓痛..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>其他撞擊／Limited ROM 部位備註</label>
+        <input id="fSecondary" type="text" placeholder="例：右肩 limited ROM，X-ray 無骨折、axillary nerve intact" />
+      </div>
+
+      <div class="field">
+        <label>慢性病與術前心超（TTE）紅旗快選</label>
+        <div id="chronicChips" class="chip-checks"></div>
+        <input id="fEcho" type="text" placeholder="心超評估（例：聽診有 systolic murmur 疑 AS，建議術前 TTE）" style="margin-top:5px;" />
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label>抗凝血／抗血小板藥</label>
+          <input id="fMeds" type="text" placeholder="無 / Aspirin / Plavix / DOAC" />
+        </div>
+        <div class="field">
+          <label>NPO 時間</label>
+          <input id="fNpo" type="text" placeholder="例：since 08:00" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>受傷前活動力／急診處置（選填）</label>
+        <input id="fPreInjury" type="text" placeholder="例：平常獨立行走；已上 skin traction / 術前抽血 EKG" />
+      </div>
+
+      <button id="btnBuildReport" type="button" class="primary-action">更新回報文字</button>
+
+      <div id="reportPreview" class="report-preview">（尚未產生回報文字）</div>
+      <div id="coachBox" class="coach-box" style="display:none;"></div>
+      <button id="btnCopyReport" type="button" class="primary-action is-teal">📋 一鍵複製傳給主治醫師</button>
+    </aside>
+  </main>
+
+  <!-- Full-screen AO Diagram Modal -->
+  <div id="diagramModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="modalTitle">AO 影像到治療決策圖</strong>
+        <div style="display:flex;gap:8px;">
+          <a id="modalCardLink" href="#" target="_blank" style="font-size:0.84rem;color:#0d9488;font-weight:700;">開啟完整手機卡頁 ↗</a>
+          <button id="modalClose" type="button" style="border:0;background:#e2e8f0;padding:4px 10px;border-radius:6px;cursor:pointer;">關閉 ✕</button>
+        </div>
+      </div>
+      <img id="modalImg" src="" alt="AO Algorithm Diagram" />
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

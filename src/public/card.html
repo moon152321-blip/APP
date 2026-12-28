@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AO 影像到治療決策卡｜Ortho ER Consult</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.55;
+      padding-bottom: 40px;
+    }
+    .hdr {
+      background: linear-gradient(90deg, #0b2239, #133b5c);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 4px solid #0d9488;
+    }
+    .hdr a { color: #99f6e4; text-decoration: none; font-size: 0.84rem; font-weight: 700; }
+    .hdr h1 { margin: 6px 0 2px; font-size: 1.25rem; }
+    .hdr .sub { font-size: 0.88rem; color: #cbd5e1; }
+    .wrap { max-width: 980px; margin: 16px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px 16px; }
+    .card h2 { margin: 0 0 8px; font-size: 1rem; color: #0b2239; }
+    .diagram-img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #e2e8f0; }
+    ul { margin: 4px 0 0; padding-left: 18px; }
+    li { margin-bottom: 5px; font-size: 0.9rem; }
+    .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; }
+    .ref-btn {
+      display: block; text-align: center; text-decoration: none; padding: 9px 12px;
+      border-radius: 9px; font-size: 0.84rem; font-weight: 700; background: #0b2239; color: #fff;
+    }
+    .ref-btn.is-yt { background: #dc2626; }
+    .ref-btn.is-teal { background: #0d9488; }
+    .alert { background: #fef2f2; border: 1.5px solid #dc2626; color: #991b1b; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <a href="/">← 返回 LINE Bot 實戰模擬器</a>
+    <h1 id="cTitle">載入中…</h1>
+    <div id="cSub" class="sub"></div>
+  </header>
+  <main id="cRoot" class="wrap"></main>
+  <script>
+    const id = location.pathname.split("/").pop()
+    const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    fetch(`/api/playbooks/${encodeURIComponent(id)}`)
+      .then((r) => r.json())
+      .then((pb) => {
+        document.title = `${pb.titleEn}｜AO 影像到治療決策卡`
+        document.getElementById("cTitle").textContent = `${pb.titleEn}｜${pb.titleZh}`
+        document.getElementById("cSub").textContent = `${pb.domainLabel} • ${pb.visualAlgorithm.aoCode}`
+        document.getElementById("cRoot").innerHTML = `
+          <div class="alert">🚨 ${esc(pb.urgencyNote)}</div>
+          <section class="card">
+            <h2>1️⃣ 慢性病、抗凝血與術前心超（TTE）確認</h2>
+            <p style="margin:0;font-size:0.9rem;">${esc(pb.medicalAndEchoNote)}</p>
+          </section>
+          <section class="card">
+            <h2>2️⃣ PE 確認神經血管損傷（NV＋YouTube）＆ 鄰近關節／補照 X-ray</h2>
+            <ul>${[...pb.physicalExam.neurovascular, ...pb.physicalExam.inspectionAndDeformity, ...pb.physicalExam.specialTests].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <h2 style="margin-top:12px;">🔗 必查鄰近關節與需補照部位</h2>
+            <ul>${pb.adjacentJoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <div class="btn-grid">
+              ${pb.physicalExam.youtubeLinks.map((y) => `<a class="ref-btn is-yt" href="${esc(y.url)}" target="_blank" rel="noopener">▶️ ${esc(y.title)}</a>`).join("")}
+            </div>
+          </section>
+          <section class="card">
+            <h2>3️⃣ 影像特徵判讀 & 是否牽涉關節面 ➔ 決定要不要 CT / MRI</h2>
+            <strong>是否需要 CT / MRI：</strong>
+            <ul>${pb.imaging.ctOrMriCriteria.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <strong>標準視角與潛在 Findings：</strong>
+            <ul>${[...pb.imaging.standardViews, ...pb.imaging.keyFeatures].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </section>
+          <section class="card">
+            <h2>4️⃣ NPO 時間確認 & Must-Not-Miss 紅旗</h2>
+            <ul>
+              <li>確認最後進食／喝水（NPO）時間與基本術前抽血 / EKG / CXR</li>
+              ${pb.mustNotMiss.map((x) => `<li>${esc(x)}</li>`).join("")}
+            </ul>
+          </section>
+          <section class="card">
+            <h2>5️⃣ 骨折分級與 AO 影像到治療決策流程圖</h2>
+            <img class="diagram-img" src="${esc(pb.diagramSvgUrl)}" alt="${esc(pb.titleEn)}" style="margin-bottom:10px;" />
+            <ul>${pb.classifications.map((c) => `<li><strong>${esc(c.system)}</strong>：${esc(c.summary)}<br><em>決策切點：${esc(c.decisionCutoff)}</em></li>`).join("")}</ul>
+            <div class="btn-grid">
+              <a class="ref-btn is-teal" href="${esc(pb.orthoNoteUrl)}" target="_blank" rel="noopener">📘 ${esc(pb.references.orthoNoteLabel)}</a>
+              <a class="ref-btn" href="${esc(pb.references.aoSurgeryRef)}" target="_blank" rel="noopener">🦴 AO Surgery Reference</a>
+              <a class="ref-btn" href="${esc(pb.references.orthobullets)}" target="_blank" rel="noopener">🎯 OrthoBullets</a>
+              <a class="ref-btn" href="${esc(pb.references.radiopaedia)}" target="_blank" rel="noopener">🩻 Radiopaedia</a>
+            </div>
+          </section>
+        `
+      })
+  </script>
+</body>
+</html>
